@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f5f0;
+  --bg-elev: #ffffff;
+  --bg-muted: #efece5;
+  --fg: #1a1917;
+  --fg-muted: #6b6862;
+  --fg-faint: #a39f97;
+  --border: #e4e0d7;
+  --border-strong: #cfc9bd;
+  --accent: #1f5c52;      /* deep teal — primary */
+  --accent-soft: #d7e7e2;
+  --ochre: #b8762c;       /* warm — expiring / urgency */
+  --ochre-soft: #f3e4cf;
+  --slate: #4b5b78;       /* cool — financial / compounding */
+  --slate-soft: #dfe4ee;
+  --rose: #a3485a;
+  --rose-soft: #f2dde1;
+  --moss: #5d7a3a;
+  --moss-soft: #e3ead6;
+  --ring: rgba(31, 92, 82, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121311;
+    --bg-elev: #1a1b19;
+    --bg-muted: #222321;
+    --fg: #ecebe6;
+    --fg-muted: #a5a29b;
+    --fg-faint: #6e6c66;
+    --border: #2b2c29;
+    --border-strong: #3c3d39;
+    --accent: #7fc1b3;
+    --accent-soft: #1d3330;
+    --ochre: #d9a05b;
+    --ochre-soft: #3a2d1b;
+    --slate: #9bb0d4;
+    --slate-soft: #232a38;
+    --rose: #d98a9a;
+    --rose-soft: #3a2327;
+    --moss: #a3c27a;
+    --moss-soft: #26301b;
+    --ring: rgba(127, 193, 179, 0.4);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-muted: var(--bg-muted);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ochre: var(--ochre);
+  --color-ochre-soft: var(--ochre-soft);
+  --color-slate: var(--slate);
+  --color-slate-soft: var(--slate-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-moss: var(--moss);
+  --color-moss-soft: var(--moss-soft);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01", "tnum";
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 72, "SOFT" 30;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+.recharts-cartesian-axis-tick text { fill: var(--fg-muted); font-size: 11px; }
+.recharts-cartesian-grid line { stroke: var(--border); }
+.recharts-tooltip-wrapper { outline: none; }
+
+::selection { background: var(--accent-soft); }
+
+input[type="range"] { accent-color: var(--accent); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.45s ease-out both; }

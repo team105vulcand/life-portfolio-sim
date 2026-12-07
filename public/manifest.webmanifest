@@ -1,0 +1,27 @@
+{
+  "name": "Life Portfolio",
+  "short_name": "Life Portfolio",
+  "description": "A temporal value simulator for allocating the next several years of a life.",
+  "start_url": "/life-portfolio/",
+  "scope": "/life-portfolio/",
+  "display": "standalone",
+  "background_color": "#121311",
+  "theme_color": "#121311",
+  "icons": [
+    {
+      "src": "/life-portfolio/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/life-portfolio/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/life-portfolio/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
